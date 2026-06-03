@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Golden Hour Salon — Salmon, Idaho</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#C8920A;
+  --gold2:#E0AA20;
+  --amber:#F5C842;
+  --warm:#FFF8EC;
+  --blush:#FDF0E0;
+  --dark:#1A1200;
+  --brown:#3D2800;
+  --text:#2A1A00;
+  --muted:#8A7060;
+  --serif:'Playfair Display',serif;
+  --sans:'Inter',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--warm);color:var(--text);font-family:var(--sans);overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,248,236,.97);backdrop-filter:blur(12px);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid rgba(200,146,10,.2)}
+.nav-logo{font-family:var(--serif);font-size:18px;color:var(--gold);text-decoration:none;font-style:italic}
+.nav-logo small{display:block;font-size:8px;letter-spacing:3px;color:var(--muted);font-family:var(--sans);font-style:normal;font-weight:500;text-transform:uppercase;margin-top:1px}
+.nav-book{background:var(--gold);color:#fff;padding:8px 18px;font-size:11px;font-weight:600;text-decoration:none;letter-spacing:2px;text-transform:uppercase;border-radius:30px;transition:all .3s}
+.nav-book:hover{background:var(--gold2)}
+
+/* HERO */
+.hero{background:var(--dark);padding:96px 20px 48px;text-align:center;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=1200&q=80') center/cover no-repeat;opacity:.15}
+.hero-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:400px;height:400px;background:radial-gradient(circle,rgba(200,146,10,.15) 0%,transparent 70%);border-radius:50%}
+.hero-content{position:relative;z-index:2}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(200,146,10,.3);color:var(--amber);padding:6px 16px;border-radius:30px;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px}
+.hero-title{font-family:var(--serif);font-size:56px;line-height:.9;color:#fff;margin-bottom:12px;font-style:italic}
+.hero-title span{color:var(--amber);display:block;font-size:44px}
+.hero-sub{font-size:14px;color:rgba(255,255,255,.5);line-height:1.8;margin-bottom:28px;max-width:360px;margin-left:auto;margin-right:auto;font-weight:300}
+.hero-cta{display:flex;flex-direction:column;gap:10px;max-width:280px;margin:0 auto 36px}
+.btn-main{background:var(--gold);color:#fff;padding:14px;font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;text-decoration:none;display:block;text-align:center;border-radius:30px;transition:all .3s}
+.btn-main:hover{background:var(--gold2)}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.2);color:#fff;padding:12px;font-size:13px;font-weight:500;letter-spacing:2px;text-transform:uppercase;text-decoration:none;display:block;text-align:center;border-radius:30px;transition:all .3s}
+.btn-ghost:hover{border-color:var(--amber);color:var(--amber)}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(255,255,255,.08);margin-top:0}
+.h-stat{padding:16px 8px;text-align:center;border-right:1px solid rgba(255,255,255,.08)}
+.h-stat:nth-child(even){border-right:none}
+.h-stat-num{font-family:var(--serif);font-size:32px;color:var(--amber);display:block;font-weight:700;line-height:1;font-style:italic}
+.h-stat-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-top:4px;display:block;font-weight:500}
+
+/* INTRO */
+.intro{padding:56px 20px;background:var(--blush);text-align:center}
+.intro-tag{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;font-weight:600}
+.intro-title{font-family:var(--serif);font-size:36px;color:var(--brown);font-style:italic;line-height:1.1;max-width:420px;margin:0 auto 16px}
+.intro-text{font-size:14px;color:var(--muted);line-height:1.9;max-width:400px;margin:0 auto;font-weight:300}
+
+/* SERVICES */
+.services{padding:56px 20px;background:var(--warm)}
+.sec-tag{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;font-weight:600}
+.sec-title{font-family:var(--serif);font-size:36px;color:var(--brown);font-style:italic;line-height:1;margin-bottom:28px}
+.svc-grid{display:grid;grid-template-columns:1fr;gap:10px}
+.svc-card{background:#fff;padding:22px;border-radius:16px;display:flex;align-items:flex-start;gap:14px;box-shadow:0 2px 12px rgba(200,146,10,.06);transition:transform .3s}
+.svc-card:hover{transform:translateY(-2px)}
+.svc-icon{font-size:28px;flex-shrink:0;margin-top:2px}
+.svc-name{font-family:var(--serif);font-size:18px;color:var(--brown);font-style:italic;margin-bottom:4px}
+.svc-desc{font-size:13px;color:var(--muted);line-height:1.6;font-weight:300}
+
+/* ABOUT */
+.about{padding:56px 20px;background:var(--dark)}
+.about img{width:100%;height:240px;object-fit:cover;border-radius:16px;margin-bottom:28px}
+.about-tag{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--amber);margin-bottom:10px;font-weight:600}
+.about-title{font-family:var(--serif);font-size:32px;color:#fff;font-style:italic;line-height:1.05;margin-bottom:8px}
+.about-rule{width:28px;height:2px;background:var(--gold);margin:14px 0 18px;border-radius:2px}
+.about p{color:rgba(255,255,255,.5);line-height:1.9;font-size:14px;margin-bottom:14px;font-weight:300}
+.about-list{list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.about-list li{display:flex;align-items:flex-start;gap:10px;color:rgba(255,255,255,.6);font-size:14px}
+.about-list li::before{content:'✦';color:var(--amber);flex-shrink:0;margin-top:1px}
+
+/* CONTACT */
+.contact{padding:56px 20px;background:var(--blush)}
+.contact-tag{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;font-weight:600}
+.contact-title{font-family:var(--serif);font-size:32px;color:var(--brown);font-style:italic;line-height:1.05;margin-bottom:8px}
+.contact-rule{width:28px;height:2px;background:var(--gold);margin:14px 0 18px;border-radius:2px}
+.contact-text{color:var(--muted);font-size:14px;line-height:1.8;margin-bottom:24px;font-weight:300}
+.c-item{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.c-icon{width:36px;height:36px;background:var(--gold);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.c-info strong{color:var(--brown);display:block;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:2px}
+.c-info a,.c-info span{color:var(--muted);font-size:13px;text-decoration:none}
+.c-info a:hover{color:var(--gold)}
+.book-box{background:var(--dark);border-radius:20px;padding:28px 20px;margin-top:24px;text-align:center}
+.book-title{font-family:var(--serif);font-size:22px;color:#fff;font-style:italic;margin-bottom:8px}
+.book-sub{color:rgba(255,255,255,.45);font-size:13px;margin-bottom:20px;line-height:1.6;font-weight:300}
+.book-btn{background:var(--gold);color:#fff;padding:14px 32px;border-radius:30px;font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;text-decoration:none;display:inline-block;transition:all .3s}
+.book-btn:hover{background:var(--gold2)}
+
+/* FOOTER */
+footer{background:var(--dark);padding:24px 20px;border-top:1px solid rgba(200,146,10,.2);text-align:center}
+.footer-logo{font-family:var(--serif);font-size:20px;color:#fff;font-style:italic}
+.footer-logo span{color:var(--amber)}
+.footer-sub{font-size:9px;color:rgba(255,255,255,.25);margin:4px 0 8px;letter-spacing:3px;text-transform:uppercase}
+.footer-info{color:rgba(255,255,255,.3);font-size:12px;line-height:1.9}
+
+/* DESKTOP */
+@media(min-width:768px){
+  nav{padding:16px 60px}
+  .hero{padding:120px 60px 64px;text-align:left}
+  .hero-glow{left:60%;top:40%}
+  .hero-sub{margin-left:0;max-width:420px}
+  .hero-cta{flex-direction:row;max-width:none}
+  .btn-main,.btn-ghost{width:auto;display:inline-block;padding-left:32px;padding-right:32px}
+  .hero-stats{grid-template-columns:repeat(4,1fr)}
+  .h-stat{border-bottom:none}
+  .h-stat:nth-child(even){border-right:1px solid rgba(255,255,255,.08)}
+  .intro{padding:100px 60px}
+  .services{padding:100px 60px}
+  .svc-grid{grid-template-columns:repeat(2,1fr)}
+  .about{padding:100px 60px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+  .about img{height:500px;margin-bottom:0}
+  .contact{padding:100px 60px;display:grid;grid-template-columns:1fr 1fr;gap:80px}
+  .book-box{margin-top:0}
+  footer{padding:32px 60px;display:flex;justify-content:space-between;align-items:center;text-align:left}
+  .footer-sub{margin:3px 0 0}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Golden Hour<small>Salon · Salmon, Idaho</small></a>
+  <a href="tel:2089930584" class="nav-book">📞 Book Now</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-tag">☀️ Hair Salon · Salmon, Idaho</div>
+    <h1 class="hero-title">Golden Hour<span>Salon</span></h1>
+    <p class="hero-sub">Where every client leaves glowing. Personalized hair care for women, men and children in the heart of Salmon, Idaho.</p>
+    <div class="hero-cta">
+      <a href="tel:2089930584" class="btn-main">📞 (208) 993-0584</a>
+      <a href="#contact" class="btn-ghost">Find Us →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="h-stat"><span class="h-stat-num">☀️</span><span class="h-stat-label">Golden Hour</span></div>
+      <div class="h-stat"><span class="h-stat-num">✅</span><span class="h-stat-label">Licensed</span></div>
+      <div class="h-stat"><span class="h-stat-num">💛</span><span class="h-stat-label">Personalized</span></div>
+      <div class="h-stat"><span class="h-stat-num">📍</span><span class="h-stat-label">Salmon, ID</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="intro">
+  <p class="intro-tag">Our Philosophy</p>
+  <h2 class="intro-title">Every Client Deserves Their Golden Hour</h2>
+  <p class="intro-text">At Golden Hour Salon, we believe your time in the chair should feel special — relaxing, personalized and always worth it. You leave glowing, every single time.</p>
+</section>
+
+<section class="services" id="services">
+  <p class="sec-tag">Services</p>
+  <h2 class="sec-title">What We Offer</h2>
+  <div class="svc-grid">
+    <div class="svc-card"><span class="svc-icon">✂️</span><div><div class="svc-name">Haircuts & Styling</div><p class="svc-desc">Precision cuts for women, men and children — every cut tailored to your face shape, lifestyle and personal style.</p></div></div>
+    <div class="svc-card"><span class="svc-icon">🎨</span><div><div class="svc-name">Colour & Highlights</div><p class="svc-desc">Balayage, highlights, full colour and toning — beautiful, personalised colour results every time.</p></div></div>
+    <div class="svc-card"><span class="svc-icon">💆</span><div><div class="svc-name">Treatments</div><p class="svc-desc">Deep conditioning and hair treatments to restore, repair and refresh your hair for a healthy, radiant look.</p></div></div>
+    <div class="svc-card"><span class="svc-icon">💍</span><div><div class="svc-name">Special Occasions</div><p class="svc-desc">Bridal, prom and event styling — look and feel your absolute best when it matters most.</p></div></div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=800&q=80" alt="Golden Hour Salon">
+  <div>
+    <p class="about-tag">About Us</p>
+    <h2 class="about-title">Your Neighbourhood Salon in Salmon</h2>
+    <div class="about-rule"></div>
+    <p>Golden Hour Salon is a warm, welcoming hair studio right here in Salmon, Idaho. We're passionate about making every client feel seen, heard and truly beautiful.</p>
+    <p>Whether you're coming in for a quick trim or a complete colour transformation, we take the time to understand exactly what you want and deliver results you'll love.</p>
+    <ul class="about-list">
+      <li>Personalized service for every client</li>
+      <li>Hair for women, men and children</li>
+      <li>Colour specialists — balayage, highlights & more</li>
+      <li>Special occasion styling available</li>
+      <li>Licensed & experienced stylist</li>
+      <li>Located at 2715 E Main St, Salmon</li>
+    </ul>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div>
+    <p class="contact-tag">Get In Touch</p>
+    <h2 class="contact-title">Book Your Appointment</h2>
+    <div class="contact-rule"></div>
+    <p class="contact-text">Call or text to book your appointment — we'd love to have you in! Walk-ins welcome when availability allows.</p>
+    <div class="c-item"><div class="c-icon">📞</div><div class="c-info"><strong>Phone / Text</strong><a href="tel:2089930584">(208) 993-0584</a></div></div>
+    <div class="c-item"><div class="c-icon">📍</div><div class="c-info"><strong>Address</strong><span>2715 E Main St, Salmon, ID 83467</span></div></div>
+    <div class="c-item"><div class="c-icon">🕐</div><div class="c-info"><strong>Booking</strong><span>By appointment — call or text to schedule!</span></div></div>
+  </div>
+  <div class="book-box">
+    <div class="book-title">Ready for Your Golden Hour? ☀️</div>
+    <div class="book-sub">Call or text us to book — we'll find a time that works perfectly for you. Can't wait to see you!</div>
+    <a href="tel:2089930584" class="book-btn">📞 Call (208) 993-0584</a>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <div class="footer-logo">Golden <span>Hour</span></div>
+    <div class="footer-sub">Salon · Salmon, Idaho · Licensed Stylist</div>
+  </div>
+  <div class="footer-info">
+    2715 E Main St, Salmon, ID 83467 · (208) 993-0584
+  </div>
+</footer>
+</body>
+</html>
